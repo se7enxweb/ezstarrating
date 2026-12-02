@@ -1,7 +1,7 @@
 {
     "name": "se7enxweb/ezstarrating",
     "description": "eZ Star Rating is an extension that allows the addition of a rating system to Exponential content objects via a dedicated datatype. The current version allows ratings between 1 and 5 stars; users can vote once per session.",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "license": "GPL-2.0-or-later",
     "authors": [
         {
@@ -11,7 +11,7 @@
     ],
     "minimum-stability": "dev",
     "require": {
-        "se7enxweb/ezpublish-legacy-installer": "*"
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "replace": {
         "se7enxweb/ezstarrating-ls-extension": "self.version"
@@ -22,6 +22,7 @@
         "se7enxweb/ezwebin": "~6.0.0"
     },
     "extra": {
+        "exponential-extension-name": "ezstarrating",
         "ezpublish-legacy-extension-name": "ezstarrating"
     }
 }
