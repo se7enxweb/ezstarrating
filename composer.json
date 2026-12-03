@@ -22,6 +22,7 @@
         "se7enxweb/ezwebin": "~6.0.0"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "ezstarrating",
         "ezpublish-legacy-extension-name": "ezstarrating"
     }
