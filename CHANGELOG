@@ -1,3 +1,15 @@
+Changes from version 6.0.22 to 6.0.23 (2026-12-05)
+====================================
+
+- Added: The feature set ratings of the Exponential API contract (classes/api/ezsrapioperations.php):
+  ratings.summary (the rating attributes of an object with count, average, rounded average and whether the
+  requester rated) and ratings.rate (1 to 5, a second rating changes the first), over REST and GraphQL, on
+  kernels with the operation catalogue; off until a siteaccess sets [ApiOperationSettings]
+  EnabledSetList[]=ratings. Docs: doc/ratings-api.md, doc/ratings-api.ger-DE.md.
+- Updated: The checks of ezstarrating::rate after the request method and the session are
+  ezsrServerFunctions::rateAttribute(), shared with the API.
+
+
 Changes from version 6.0.19 to 6.0.20 (2026-10-29)
 ====================================
 

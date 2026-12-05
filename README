@@ -73,6 +73,9 @@ jQuery.ez() with a post object does in ezstarrating_jquery.js, which stays for t
 <root>/ezjscore/call/ezstarrating::rate::<attribute id>::<version>::<rating> gets "Rating expects a POST request";
 site.ini [eZStarRating] AllowGetRating=enabled keeps it working until it posts, and gives up that protection.
 
+Front ends and apps read and give ratings through the feature set ratings of the Exponential API contract
+(REST and GraphQL, kernels with the operation catalogue, off by default): see doc/ratings-api.md.
+
 License
 -----------------
 

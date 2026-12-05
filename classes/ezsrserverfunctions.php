@@ -86,6 +86,25 @@ class ezsrServerFunctions extends ezjscServerFunctions
         )
             return $ret;
 
+        return self::rateAttribute( $ret['id'], $args[1], $args[2] );
+    }
+
+    /**
+     * Rates a rating attribute as the current user (or session), once the request may rate: the checks of rate()
+     * after the request method and the session, shared with the feature set ratings of the API contract
+     * (ezsrApiOperations). Nothing happens for an attribute that is no rating, has rating switched off or whose
+     * object the user may not read.
+     *
+     * @param int $attributeId
+     * @param int $version
+     * @param int $rating 1 to 5
+     * @return array id, rated, already_rated, stats (rating_count, rating_average, rounded_average) or false
+     */
+    public static function rateAttribute( $attributeId, $version, $rating )
+    {
+        $ret = array( 'id' => (int)$attributeId, 'rated' => false, 'already_rated' => false, 'stats' => false );
+        $args = array( (int)$attributeId, (int)$version, (int)$rating );
+
         // Return if parameters are not valid attribute id + version numbers
         $contentobjectAttribute = eZContentObjectAttribute::fetch( $ret['id'], $args[1] );
         if ( !$contentobjectAttribute instanceof eZContentObjectAttribute )
