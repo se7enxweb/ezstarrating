@@ -15,7 +15,8 @@ $eZTemplateOperatorArray[] = array( 'script' => 'extension/ezstarrating/autoload
                                     'class' => 'ezsrTemplateOperators',
                                     'operator_names' => array( 'fetch_starrating_data',
                                                                'fetch_starrating_stats',
-                                                               'fetch_by_starrating'
+                                                               'fetch_by_starrating',
+                                                               'ezsr_structured_data'
 ) );
 
 ?>
