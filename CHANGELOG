@@ -1,3 +1,15 @@
+Changes from version 6.0.23 to 6.0.24 (2026-12-10)
+====================================
+
+- Fixed: The rating view no longer marks the rating up as an hReview aggregate microformat, which Google reported as
+  the critical review snippet issues "Item does not support reviews", "Missing field rating" and "Value in property
+  votes must be positive" (every rating without votes). The rating is described to search engines only as a
+  schema.org AggregateRating in JSON-LD (ratingValue, ratingCount, bestRating, worstRating), nested in the rated item,
+  when ezstarrating.ini [StructuredData] is enabled, the class is mapped to a type Google supports reviews for
+  (ItemTypes, SupportedTypes) and the rating has at least one vote; off as shipped. The template operator
+  ezsr_structured_data gives themes the same output. Docs: doc/structured-data.md, doc/structured-data.ger-DE.md.
+
+
 Changes from version 6.0.22 to 6.0.23 (2026-12-05)
 ====================================
 

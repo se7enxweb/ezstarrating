@@ -30,7 +30,8 @@ class ezsrTemplateOperators
     {
         return array( 'fetch_starrating_data',
                       'fetch_starrating_stats',
-                      'fetch_by_starrating'
+                      'fetch_by_starrating',
+                      'ezsr_structured_data'
                       );
     }
 
@@ -49,7 +50,10 @@ class ezsrTemplateOperators
                                               'default' => 0 )),
                       'fetch_by_starrating' => array( 'params' => array( 'type' => 'array',
                                               'required' => false,
-                                              'default' => array() ))
+                                              'default' => array() )),
+                      'ezsr_structured_data' => array( 'attribute' => array( 'type' => 'object',
+                                              'required' => true,
+                                              'default' => null ))
         );
                                               
     }
@@ -69,6 +73,11 @@ class ezsrTemplateOperators
             case 'fetch_by_starrating':
             {
                 $ret = ezsrRatingObject::fetchNodeByRating( $namedParameters['params'] );
+            } break;
+            case 'ezsr_structured_data':
+            {
+                // JSON-LD of the rating, or '' (see classes/ezsrstructureddata.php and ezstarrating.ini [StructuredData])
+                $ret = ezsrStructuredData::forAttribute( $namedParameters['attribute'] );
             } break;
         }
         $operatorValue = $ret;
